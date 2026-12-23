@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaziya Shaikh — AI Engineer · Portfolio</title>
+<meta name="description" content="Portfolio of Shaziya Shaikh — AI Engineer building LLM agent systems, generative AI pipelines and the production infrastructure they run on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Parisienne&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#0b222c;
+    --cream:#f1ebdf;
+    --paper:#faf6ee;
+    --mocha:#1b4b5c;
+    --mocha-deep:#143b4a;
+    --ink:#10323e;
+    --ink-soft:#3f5f6b;
+    --on-dark:#f1ebdf;
+    --on-dark-soft:#aec6d0;
+    --line:#dad1c0;
+    --line-dark:#44707f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--page);color:var(--ink);
+    font:400 15.5px/1.68 "Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .frame{max-width:1180px;margin:0 auto;padding:22px 22px 60px}
+  .panel{border-radius:4px;padding:38px 40px;margin-bottom:18px}
+  .p-sand{background:radial-gradient(ellipse at 30% 30%,#2f7389 0%,#1d5163 48%,#123a4a 100%);color:var(--on-dark)}
+  .p-cream{background:var(--cream)}
+  .p-dark{background:radial-gradient(ellipse at 72% 22%,#27657a 0%,#1a4959 55%,#143c4b 100%);color:var(--on-dark)}
+  .p-deep{background:radial-gradient(ellipse at 50% 0%,#1f5668 0%,#16424f 60%,#11333f 100%);color:var(--on-dark)}
+  .row{display:grid;gap:18px;margin-bottom:18px}
+  .row.two{grid-template-columns:1fr 1fr}
+  .row.two-wide{grid-template-columns:1.15fr 1fr}
+  .row.two .panel,.row.two-wide .panel{margin-bottom:0}
+
+  /* ---------- type ---------- */
+  .display{
+    font-family:"Anton",Impact,"Arial Narrow Bold",sans-serif;
+    font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.9;
+    margin:0;color:var(--mocha-deep);
+  }
+  .p-dark .display,.p-deep .display{color:var(--on-dark)}
+  .sec-title{font-size:clamp(30px,4.3vw,47px);margin-bottom:22px}
+  .script{font-family:"Parisienne",cursive;text-transform:none;font-weight:400}
+  p{margin:0 0 13px}
+  a{color:inherit}
+  .small{font-size:13.5px;line-height:1.68;max-width:78ch}
+
+  /* ---------- nav ---------- */
+  nav{
+    display:flex;flex-wrap:wrap;gap:12px 46px;justify-content:center;
+    font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.09em;
+    font-size:15px;padding-bottom:26px;
+  }
+  nav a{text-decoration:none;color:var(--on-dark);opacity:.8;transition:.15s}
+  nav a:hover{opacity:1}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero-type{position:relative;z-index:2}
+  .hero-kicker{
+    font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.14em;
+    font-size:clamp(20px,3.3vw,38px);color:#9fc2ce;text-align:right;margin:0 0 -.18em;
+  }
+  .hero-word{font-size:clamp(58px,13.4vw,164px);letter-spacing:-.005em;color:#4e8ba0}
+  .hero-script{
+    position:absolute;z-index:3;left:2.5%;top:-.34em;
+    font-family:"Parisienne",cursive;font-size:clamp(40px,8.4vw,104px);
+    color:var(--on-dark);line-height:1;transform:rotate(-4deg);text-shadow:0 3px 18px rgba(8,34,44,.6);
+  }
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:26px}
+  .hero-tag{max-width:46ch;font-size:15px;color:var(--on-dark-soft);margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:1.4px solid var(--on-dark-soft);border-radius:30px;padding:7px 17px;
+    font-size:13px;font-weight:500;text-decoration:none;color:var(--on-dark);transition:.15s;white-space:nowrap;
+  }
+  .chip:hover{background:var(--on-dark);color:#1a4959}
+  .p-dark .chip,.p-deep .chip{border-color:var(--on-dark-soft);color:var(--on-dark)}
+  .p-dark .chip:hover{background:var(--on-dark);color:var(--mocha)}
+
+  /* ---------- who am i ---------- */
+    .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-dark)}
+  .stat b{font-family:"Anton",sans-serif;font-size:33px;display:block;line-height:1;font-weight:400}
+  .stat span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.82;display:block;margin-top:6px}
+
+  /* ---------- credentials ---------- */
+  .qual-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .qual-list li{
+    background:var(--paper);border-radius:30px;padding:10px 19px;font-size:13.5px;font-weight:500;
+    border:1px solid var(--line);
+  }
+  .qual-list li em{font-style:normal;font-weight:400;opacity:.72;display:block;font-size:12.3px}
+  .tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .tool{background:var(--mocha-deep);color:var(--on-dark);border-radius:4px;padding:5px 11px;font-size:11.5px;letter-spacing:.04em;font-weight:500}
+
+  /* ---------- work grid ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .wcard{background:var(--paper);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+  .wcard .label{
+    background:var(--mocha-deep);color:var(--on-dark);
+    font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.07em;
+    font-size:13px;padding:9px 14px;
+  }
+  .wcard .txt{padding:14px 16px 17px;font-size:13.3px;line-height:1.6;color:var(--ink-soft)}
+  .wcard .stack{margin:10px 0 0;font-size:11.4px;letter-spacing:.03em;opacity:.72}
+
+  /* ---------- project cards ---------- */
+  .proj{background:var(--paper);color:var(--ink);border-radius:3px;overflow:hidden;margin-bottom:16px}
+  .proj:last-child{margin-bottom:0}
+  .proj .pbody{padding:20px 22px 22px}
+  .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+  .ptop h3{
+    font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;
+    font-size:20px;margin:0;line-height:1.1;
+  }
+  .flag{
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+    background:var(--mocha-deep);color:var(--on-dark);padding:4px 10px;border-radius:3px;white-space:nowrap;
+  }
+  .flag.quiet{background:var(--line);color:var(--ink-soft)}
+  .proj p{font-size:13.8px;line-height:1.65;color:var(--ink-soft);margin:0 0 10px}
+  .proj .stack{font-size:12px;letter-spacing:.03em;opacity:.7;margin:0}
+  .proj .go{margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+  .proj .go a{text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+  .proj .go a:hover{opacity:.65}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .duo:last-child{margin-bottom:0}
+  .duo .proj{margin-bottom:0}
+
+  /* ---------- skills ---------- */
+  .skillrow{display:grid;grid-template-columns:215px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+  .skillrow:first-of-type{border-top:0}
+  .skillrow dt{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:14px;font-weight:400}
+  .skillrow dd{margin:0;font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- experience ---------- */
+  .jobhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .jobhead h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin:0;letter-spacing:.03em}
+  .when{font-size:13px;letter-spacing:.07em;text-transform:uppercase;opacity:.8}
+  .role-line{font-size:13.4px;opacity:.85;margin:4px 0 14px}
+  ul.duties{margin:0;padding-left:18px}
+  ul.duties li{margin-bottom:8px;font-size:14px;line-height:1.62}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:4px;font-size:15px}
+  .contact-grid a{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+  footer{text-align:center;color:#6f6660;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:10px}
+
+  @media(max-width:860px){
+    .row.two,.row.two-wide,.duo{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+    .panel{padding:28px 24px}
+    .skillrow{grid-template-columns:1fr;gap:2px}
+  }
+  @media(max-width:560px){ .grid3{grid-template-columns:1fr} nav{gap:10px 22px;font-size:13px} }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff}
+    .frame{max-width:none;padding:0}
+    .panel{padding:16px 18px;margin-bottom:8px}
+    body{font-size:12px}
+    .sec-title{font-size:26px;margin-bottom:12px}
+    .small,.wcard .txt,.proj p,ul.duties li,.skillrow dd{font-size:11.3px;line-height:1.5}
+    .ptop h3{font-size:15px}
+    .qual-list li{padding:7px 14px;font-size:11.5px}
+    .grid3{gap:9px}
+    .skillrow{padding:7px 0}
+    .proj .pbody{padding:12px 14px 14px}
+    .row{gap:10px;margin-bottom:10px}
+    nav{display:none}
+    .hero-word{font-size:78px}
+    .hero-script{font-size:60px}
+    .hero-kicker{font-size:24px}
+    .proj{break-inside:avoid;margin-bottom:10px}
+    .duo{gap:10px;margin-bottom:10px}
+    .wcard{break-inside:avoid}
+    .stat b{font-size:26px}
+    footer{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<!-- ================= HERO ================= -->
+<section class="panel p-sand hero">
+  <nav>
+    <a href="#about">About</a>
+    <a href="#build">What I build</a>
+    <a href="#projects">Projects</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero-type">
+    <p class="hero-kicker">AI Engineer</p>
+    <div style="position:relative;padding-top:.3em">
+      <span class="hero-script">shaziya's</span>
+      <h1 class="display hero-word">Portfolio</h1>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <p class="hero-tag">
+      LLM agent systems, generative AI pipelines, and the production
+      infrastructure they run on. Built, deployed and kept alive &mdash; most of
+      what follows is serving real users right now.
+    </p>
+    <div class="chips">
+      <a class="chip" href="mailto:shaziya.ai.dev@gmail.com">shaziya.ai.dev@gmail.com</a>
+      <a class="chip" href="tel:+916352705857">+91 63527 05857</a>
+      <a class="chip" href="https://www.linkedin.com/in/shaziya04" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO AM I + CREDENTIALS ================= -->
+<div class="row two-wide">
+
+  <section class="panel p-dark" id="about">
+    <h2 class="display sec-title">Who am I</h2>
+    
+        <p class="small">
+          I'm Shaziya &mdash; an AI Engineer based in Ahmedabad, India. I build the
+          systems, not just the models: agent pipelines on the Claude API, multi-stage
+          generative AI running on local GPUs, and the Docker, Nginx and CI/CD
+          underneath that keeps them running.
+        </p>
+        <p class="small">
+          I work end to end. The same hands that write the inference code provision the
+          server, wire up the deploy pipeline, and get the alert when something breaks at
+          three in the morning. That part is the job, not an afterthought.
+        </p>
+      
+    <div class="stats">
+      <div class="stat"><b>4</b><span>Live platforms</span></div>
+      <div class="stat"><b>4</b><span>AI systems shipped</span></div>
+      <div class="stat"><b>1</b><span>Research paper</span></div>
+    </div>
+  </section>
+
+  <section class="panel p-cream">
+    <h2 class="display sec-title">Credentials</h2>
+    <ul class="qual-list">
+      <li>Bachelor of Computer Applications &mdash; St. Xavier's College, Ahmedabad<em>2023 &ndash; 2026 &middot; Grade: Outstanding</em></li>
+      <li>Published researcher &mdash; real-time computer vision<em>With national conference presentation</em></li>
+      <li>Mozilla &mdash; Certificate of Merit</li>
+      <li>Research completion &amp; poster presentation certificates</li>
+    </ul>
+    <div class="tools">
+      <span class="tool">Python</span><span class="tool">TypeScript</span><span class="tool">Claude API</span>
+      <span class="tool">FastAPI</span><span class="tool">Next.js</span><span class="tool">Docker</span>
+      <span class="tool">Nginx</span><span class="tool">PostgreSQL</span><span class="tool">GitHub Actions</span>
+      <span class="tool">PyTorch</span><span class="tool">Stable Diffusion</span><span class="tool">Linux</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= WHAT I BUILD ================= -->
+<section class="panel p-cream" id="build">
+  <h2 class="display sec-title">What I build</h2>
+  <div class="grid3">
+
+    <div class="wcard">
+      <div class="label">LLM agent systems</div>
+      <div class="txt">
+        Agents that do real work unattended &mdash; read a live catalogue, draft structured
+        output, validate it against a schema, and ship it on a schedule.
+        <p class="stack">Claude API &middot; Node.js &middot; Playwright</p>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="label">Generative AI pipelines</div>
+      <div class="txt">
+        Multi-stage image pipelines running offline on local GPUs &mdash; generation,
+        garment transfer, face restoration and upscaling, all inside one VRAM budget.
+        <p class="stack">Stable Diffusion &middot; PyTorch &middot; CUDA</p>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="label">Production web platforms</div>
+      <div class="txt">
+        Full client-facing products: front end, API, database, payments and a custom CMS
+        so the owner can run it without a developer.
+        <p class="stack">Next.js &middot; FastAPI &middot; PostgreSQL</p>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="label">Infrastructure &amp; DevOps</div>
+      <div class="txt">
+        Provisioning and hardening servers, Docker Compose behind Nginx, SSL, firewall
+        and Fail2Ban, CI/CD pipelines and automated secret rotation.
+        <p class="stack">Linux &middot; Docker &middot; GitHub Actions</p>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="label">AI search &amp; schema</div>
+      <div class="txt">
+        JSON-LD structured data at scale, plus monitoring of whether AI crawlers &mdash;
+        GPTBot, ClaudeBot, PerplexityBot &mdash; actually reach and cite the pages.
+        <p class="stack">Python &middot; JSON-LD &middot; log analysis</p>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="label">Monitoring &amp; automation</div>
+      <div class="txt">
+        Scheduled jobs, health watchdogs and alerting that run without anyone watching
+        &mdash; alert-only by design, never acting on production unprompted.
+        <p class="stack">Python &middot; Tailscale &middot; cron / launchd</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="panel p-deep" id="projects">
+  <h2 class="display sec-title">Selected projects</h2>
+
+  <article class="proj">
+    <div class="pbody">
+      <div class="ptop">
+        <h3>Offline AI Virtual Try-On Studio</h3>
+        <span class="flag quiet">Private build &middot; walkthrough on request</span>
+      </div>
+      <p>
+        A virtual clothing try-on system that runs entirely on local GPU hardware with no
+        dependency on third-party image APIs. I architected the four-stage pipeline &mdash;
+        text-to-image generation, garment transfer, face swap and restoration, and 4&times;
+        upscaling &mdash; then tuned memory handling so all four stages fit within the VRAM
+        budget of a single consumer card. Includes local NudeNet safety screening and
+        dynamic prompt construction from skin-tone detection and pose mapping.
+      </p>
+      <p class="stack">Python &middot; Stable Diffusion &middot; IDM-VTON &middot; InsightFace &middot; GFPGAN &middot; RealESRGAN &middot; FastAPI &middot; CUDA</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="pbody">
+      <div class="ptop">
+        <h3>Crafted &mdash; e-commerce with custom CMS</h3>
+        <span class="flag">Live &middot; taking real orders</span>
+      </div>
+      <p>
+        A leather goods store built from scratch: storefront, checkout with live card
+        payments, and a full custom CMS so the owner manages photography, copy, homepage
+        picks, customers, orders, staff accounts and a change log without touching code.
+        Deployed on a VPS under Docker behind Nginx with push-to-deploy, structured data
+        and a 98&ndash;100 PageSpeed score.
+      </p>
+      <p class="stack">Next.js &middot; Docker &middot; Nginx &middot; PostgreSQL &middot; Square payments &middot; Cloudflare</p>
+      <p class="go"><a href="https://craftedcorp.com" target="_blank" rel="noopener">craftedcorp.com</a></p>
+    </div>
+  </article>
+
+  <div class="duo">
+    <article class="proj">
+      <div class="pbody">
+        <div class="ptop"><h3>Chandanaz</h3><span class="flag">Live</span></div>
+        <p>Jewellery retail platform with database-driven store locations and push-to-main production deploys through CI/CD.</p>
+        <p class="stack">Web platform &middot; CI/CD &middot; database-backed content</p>
+        <p class="go"><a href="https://chandanaz.com" target="_blank" rel="noopener">chandanaz.com</a></p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="pbody">
+        <div class="ptop"><h3>Pest Control Service Group</h3><span class="flag">Live</span></div>
+        <p>Service business platform deployed on a VPS, built for local search visibility and same-day enquiry capture.</p>
+        <p class="stack">Web platform &middot; VPS &middot; Nginx &middot; local SEO</p>
+        <p class="go"><a href="https://pestcontrolservice.group" target="_blank" rel="noopener">pestcontrolservice.group</a></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="duo">
+    <article class="proj">
+      <div class="pbody">
+        <div class="ptop"><h3>Azure Marketplace Listing Agent</h3><span class="flag quiet">Internal tool</span></div>
+        <p>
+          An LLM agent that reads a live product catalogue, drafts structured marketplace
+          listings through the Claude API, validates them against the required schema and
+          emits publication-ready markdown. Runs unattended on a schedule.
+        </p>
+        <p class="stack">Node.js &middot; Claude API &middot; Playwright &middot; GitHub Actions</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="pbody">
+        <div class="ptop"><h3>PestPro &mdash; field service CRM</h3><span class="flag">Live demo</span></div>
+        <p>
+          A CRM for pest control operators covering jobs, customers, scheduling and
+          reporting, themed for the operator and deployed as a hosted demo.
+        </p>
+        <p class="stack">Next.js &middot; PostgreSQL &middot; Vercel</p>
+        <p class="go"><a href="https://pestpro-demo.vercel.app" target="_blank" rel="noopener">pestpro-demo.vercel.app</a></p>
+      </div>
+    </article>
+  </div>
+
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="panel p-cream" id="toolkit">
+  <h2 class="display sec-title">Toolkit</h2>
+  <dl style="margin:0">
+    <div class="skillrow"><dt>AI &amp; LLM</dt><dd>LLM agents and agentic systems, prompt engineering, retrieval-augmented generation, Anthropic Claude API, OpenAI API</dd></div>
+    <div class="skillrow"><dt>Generative AI &amp; vision</dt><dd>Stable Diffusion, IDM-VTON, InsightFace, GFPGAN, RealESRGAN, MediaPipe, OpenCV, scikit-learn</dd></div>
+    <div class="skillrow"><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd></div>
+    <div class="skillrow"><dt>Backend &amp; web</dt><dd>FastAPI, Node.js, React, Next.js, REST APIs</dd></div>
+    <div class="skillrow"><dt>Infrastructure</dt><dd>Docker, Nginx, Linux (Debian/VPS), GitHub Actions, CI/CD, Let's Encrypt, GCP, Azure Marketplace, Vercel, DigitalOcean, Cloudflare</dd></div>
+    <div class="skillrow"><dt>Data &amp; integrations</dt><dd>PostgreSQL, MySQL, Supabase, NumPy, Pandas, WhatsApp Business Cloud API, Telegram Bot API, Playwright, Git</dd></div>
+  </dl>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="panel p-dark" id="experience">
+  <h2 class="display sec-title">Experience</h2>
+  <div class="jobhead">
+    <h3>Webify.ai &mdash; Ahmedabad</h3>
+    <span class="when">February 2026 &mdash; Present</span>
+  </div>
+  <p class="role-line">AI Engineer (June 2026 &ndash; Present) &middot; AI/ML Engineer Intern (February &ndash; May 2026)</p>
+  <ul class="duties">
+    <li>Build, deploy and maintain multiple client-facing production web platforms end to end &mdash; React/Next.js front ends with FastAPI and Node.js back ends &mdash; on VPS (Docker Compose, Nginx, Let's Encrypt), DigitalOcean and Vercel, with GitHub Actions CI/CD and transactional email.</li>
+    <li>Architected a multi-stage generative AI pipeline for a virtual try-on studio, managing GPU memory constraints across every stage on consumer hardware.</li>
+    <li>Developed production LLM agent systems on the Anthropic Claude API, including a marketplace listing agent producing validated structured drafts from a live catalogue.</li>
+    <li>Built SEO/AEO agent systems with JSON-LD schema pipelines and AI-crawler citation monitoring across LLM engines.</li>
+    <li>Shipped unattended production automation: scheduled crawling and reporting jobs, plus automated cloud client-secret rotation inside CI.</li>
+    <li>Provisioned and hardened production infrastructure &mdash; Debian servers with Fail2Ban, firewall rules, and Nginx with Let's Encrypt SSL.</li>
+  </ul>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="panel p-sand" id="contact">
+  <h2 class="display sec-title">Let's talk</h2>
+  <div class="contact-grid">
+    <a href="mailto:shaziya.ai.dev@gmail.com">shaziya.ai.dev@gmail.com</a>
+    <a href="tel:+916352705857">+91 63527 05857</a>
+    <a href="https://www.linkedin.com/in/shaziya04" target="_blank" rel="noopener">linkedin.com/in/shaziya04</a>
+    <span>Ahmedabad, India &middot; open to remote</span>
+  </div>
+</section>
+
+<footer>Shaziya Shaikh &mdash; AI Engineer</footer>
+
+</div>
+</body>
+</html>
